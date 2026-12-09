@@ -1,0 +1,3724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PawCare Pet Grooming | System by BSIS MBC</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<!-- Placeholder favicon -->
+<link rel="icon" type="image/x-icon" href="data:image/x-icon;base64,AAABAAEAAQEAAAEAGAAAAA..."> 
+<meta property="og:title" content="PawCare Pet Grooming | POS & Service System">
+<meta property="og:description" content="Professional Pet Grooming Management System developed by BSIS Manila Business College">
+<meta property="og:image" content="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80">
+<meta property="og:url" content="https://pawcare-mbc.netlify.app">
+<meta property="og:type" content="website">
+<style>
+:root {
+    /* Adjusted colors to be slightly more clinical/clean but still warm */
+    --primary-brown: #8D6E63;
+    --light-brown: #D7CCC8;
+    --dark-brown: #3E2723;
+    --cream: #EFEBE9;
+    --beige: #5D4037;
+    --white: #FFFFFF;
+    --accent-orange: #FFB74D; /* Softer orange/gold */
+    --text-dark: #EFEBE9;
+    --shadow: rgba(0, 0, 0, 0.3);
+    --success: #66BB6A;
+    --danger: #EF5350;
+    --warning: #FFA726;
+    --glass-bg: rgba(8, 8, 8, 0.75);
+    --glass-border: rgba(255, 255, 255,0.1);
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #4e4540 0%, #080808 100%);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    width: 100%;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+    width: 100%;
+}
+.page-section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+.page-section.active {
+    display: block;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.navbar {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 0.8rem 0;
+    box-shadow: 0 4px 30px var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--glass-border);
+}
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--accent-orange);
+    cursor: pointer;
+}
+.logo i {
+    font-size: 1.5rem;
+    color: var(--accent-orange);
+}
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+    align-items: center;
+}
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.nav-links a:hover,
+.nav-links a.active {
+    background: var(--primary-brown);
+    color: var(--white);
+    box-shadow: 0 0 15px rgba(141, 110, 99, 0.4);
+}
+.nav-icons {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    position: relative;
+}
+.nav-icons i {
+    font-size: 1.2rem;
+    color: var(--accent-orange);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.nav-icons i:hover {
+    transform: scale(1.2);
+    color: var(--white);
+}
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--danger);
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: bold;
+    box-shadow: 0 0 10px rgba(239, 83, 80, 0.5);
+}
+.mobile-menu {
+    display: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--accent-orange);
+    padding: 5px;
+}
+.mobile-menu.active {
+    color: var(--white);
+}
+.mobile-nav {
+    display: none;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: rgba(15, 15, 15, 0.98);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 1rem;
+    z-index: 999;
+    border-bottom: 1px solid var(--glass-border);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.mobile-nav.active {
+    display: block;
+    max-height: 500px;
+}
+.mobile-nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.mobile-nav li {
+    width: 100%;
+}
+.mobile-nav a {
+    display: block;
+    padding: 1rem 1.5rem;
+    color: var(--text-dark);
+    text-decoration: none;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+}
+.mobile-nav a:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--glass-border);
+    transform: translateX(5px);
+}
+.mobile-nav a.active {
+    background: var(--primary-brown);
+    color: var(--white);
+    border-color: var(--accent-orange);
+    box-shadow: 0 4px 15px rgba(141, 110, 99, 0.3);
+}
+.search-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+    backdrop-filter: blur(10px);
+    z-index: 3000;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 80px;
+}
+.search-modal.active {
+    display: flex;
+}
+.search-container {
+    width: 90%;
+    max-width: 500px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1.5rem;
+}
+.search-input-wrapper {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+.search-input-wrapper input {
+    flex: 1;
+    padding: 0.8rem;
+    border: 1px solid var(--glass-border);
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(4px);
+    border-radius: 10px;
+    color: var(--cream);
+    font-size: 1rem;
+}
+.search-input-wrapper input:focus {
+    outline: none;
+    border-color: var(--accent-orange);
+}
+.search-input-wrapper button {
+    padding: 0.8rem 1.5rem;
+    background: var(--primary-brown);
+    color: var(--white);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+.search-input-wrapper button:hover {
+    background: var(--accent-orange);
+    color: var(--dark-brown);
+}
+.search-results {
+    max-height: 300px;
+    overflow-y: auto;
+}
+.search-result-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: 1px solid var(--glass-border);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.search-result-item:hover {
+    background: rgba(255,255,255,0.05);
+}
+.search-result-item img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+}
+.search-result-item h4 {
+    color: var(--cream);
+    margin-bottom: 0.3rem;
+    font-size: 0.95rem;
+}
+.search-result-item p {
+    color: var(--accent-orange);
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+.close-search {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.8rem;
+    color: var(--cream);
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+.close-search:hover {
+    color: var(--danger);
+}
+.hero {
+    padding: 3rem 0;
+    background: transparent;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: '✂️';
+    position: absolute;
+    font-size: 10rem;
+    opacity: 0.05;
+    top: 10%;
+    right: -5%;
+    transform: rotate(-15deg);
+    filter: blur(5px);
+}
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+}
+.hero-text h1 {
+    font-size: 2.5rem;
+    color: var(--accent-orange);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+.hero-text p {
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+}
+.btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary-brown), var(--accent-orange));
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(212, 165, 116, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(4px);
+}
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(212, 165, 116, 0.6);
+}
+.btn-secondary {
+    display: inline-block;
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    color: var(--accent-orange);
+    padding: 0.6rem 1.3rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid var(--glass-border);
+    font-size: 0.9rem;
+}
+.btn-secondary:hover {
+    background: var(--accent-orange);
+    color: var(--dark-brown);
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(212, 165, 116, 0.5);
+}
+.hero-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid var(--glass-border);
+    object-fit: cover;
+}
+.categories {
+    padding: 3rem 0;
+    background: transparent;
+}
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+.category-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    transition: transform 0.3s ease;
+}
+.category-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent-orange);
+}
+.category-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--glass-border);
+}
+.category-card h3 {
+    color: var(--accent-orange);
+    margin-bottom: 1.2rem;
+    font-size: 1.2rem;
+}
+.featured-products {
+    padding: 3rem 0;
+    background: transparent;
+}
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--accent-orange);
+    margin-bottom: 2.5rem;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+.product-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 1.2rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+.product-card:hover {
+    transform: scale(1.05);
+    border-color: var(--primary-brown);
+}
+.product-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--accent-orange);
+    color: var(--dark-brown);
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+.product-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 0.8rem;
+    border: 1px solid var(--glass-border);
+}
+.product-card h4 {
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+.product-price {
+    color: var(--accent-orange);
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 0.8rem;
+}
+.btn-add-cart {
+    background: var(--primary-brown);
+    color: var(--white);
+    border: 1px solid var(--glass-border);
+    padding: 0.7rem 1.2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+    backdrop-filter: blur(4px);
+    font-size: 0.9rem;
+}
+.btn-add-cart:hover {
+    background: var(--accent-orange);
+    color: var(--dark-brown);
+    box-shadow: 0 0 15px rgba(212, 165, 116, 0.5);
+}
+.features-preview {
+    padding: 3rem 0;
+    background: transparent;
+}
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+}
+.feature-item {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+.feature-item i {
+    font-size: 2.5rem;
+    color: var(--accent-orange);
+    margin-bottom: 0.8rem;
+}
+.feature-item h4 {
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+    font-size: 1rem;
+}
+.feature-item p {
+    color: var(--light-brown);
+    font-size: 0.9rem;
+}
+.footer {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--glass-border);
+    color: var(--cream);
+    padding: 2.5rem 0 1rem;
+}
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+.footer-section h4 {
+    margin-bottom: 1rem;
+    color: var(--accent-orange);
+    font-size: 1.1rem;
+}
+.footer-section p,
+.footer-section ul {
+    margin-bottom: 1rem;
+}
+.footer-section ul {
+    list-style: none;
+}
+.footer-section ul li {
+    margin-bottom: 0.5rem;
+}
+.footer-section a {
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+.footer-section a:hover {
+    color: var(--accent-orange);
+}
+.social-links {
+    display: flex;
+    gap: 0.8rem;
+}
+.social-links a {
+    display: inline-block;
+    width: 38px;
+    height: 38px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+    backdrop-filter: blur(4px);
+}
+.social-links a:hover {
+    background: var(--accent-orange);
+    color: var(--dark-brown);
+}
+.footer-bottom {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--glass-border);
+    font-size: 0.9rem;
+}
+.page-header {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    color: var(--white);
+    padding: 3rem 0;
+    text-align: center;
+}
+.page-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent-orange);
+}
+.page-header p {
+    color: var(--cream);
+    font-size: 1rem;
+}
+.about-content {
+    padding: 3rem 0;
+}
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: center;
+}
+.about-text h2 {
+    color: var(--accent-orange);
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+}
+.about-text h3 {
+    color: var(--cream);
+    margin: 1.5rem 0 0.8rem;
+    font-size: 1.2rem;
+}
+.about-text p {
+    margin-bottom: 0.8rem;
+    line-height: 1.7;
+    color: var(--light-brown);
+    font-size: 0.95rem;
+}
+.values-list {
+    list-style: none;
+    margin-top: 0.8rem;
+}
+.values-list li {
+    padding: 0.4rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--cream);
+    font-size: 0.95rem;
+}
+.values-list i {
+    color: var(--accent-orange);
+}
+.about-image img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid var(--glass-border);
+}
+.catalog-section {
+    padding: 3rem 0;
+}
+.catalog-filters {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+.filter-btn {
+    padding: 0.5rem 1.2rem;
+    border: 1px solid var(--primary-brown);
+    background: var(--glass-bg);
+    backdrop-filter: blur(4px);
+    color: var(--cream);
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+.filter-btn:hover, .filter-btn.active {
+    background: var(--primary-brown);
+    color: var(--white);
+    box-shadow: 0 0 15px rgba(141, 110, 99, 0.4);
+}
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+.services-section {
+    padding: 3rem 0;
+}
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+.service-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+}
+.service-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--glass-border);
+}
+.service-card h3 {
+    color: var(--accent-orange);
+    margin-bottom: 0.8rem;
+    font-size: 1.2rem;
+}
+.service-card p {
+    color: var(--light-brown);
+    font-size: 0.95rem;
+}
+.contact-section {
+    padding: 3rem 0;
+}
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+}
+.contact-form {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 1.8rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+}
+.contact-form h2 {
+    color: var(--accent-orange);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+.form-group {
+    margin-bottom: 1.2rem;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--accent-orange);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid var(--glass-border);
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+    border-radius: 10px;
+    font-family: inherit;
+    color: var(--cream);
+    font-size: 0.95rem;
+}
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--accent-orange);
+    background: rgba(0, 0, 0, 0.5);
+}
+.file-upload-wrapper {
+    position: relative;
+    margin-bottom: 0.8rem;
+}
+.file-upload-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem;
+    border: 2px dashed var(--glass-border);
+    border-radius: 10px;
+    background: rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--cream);
+    font-size: 0.9rem;
+}
+.file-upload-label:hover {
+    border-color: var(--accent-orange);
+    background: rgba(201, 153, 70, 0.1);
+}
+.file-upload-label i {
+    color: var(--accent-orange);
+}
+.file-upload-input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.image-preview {
+    margin-top: 0.8rem;
+    max-width: 180px;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    display: none;
+}
+.image-preview.show {
+    display: block;
+}
+.image-preview img {
+    width: 100%;
+    border-radius: 10px;
+}
+.contact-info {
+    padding: 1.8rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+}
+.contact-info h2 {
+    color: var(--accent-orange);
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 1.2rem;
+}
+.info-item i {
+    font-size: 1.3rem;
+    color: var(--accent-orange);
+    margin-top: 3px;
+}
+.info-item h4 {
+    color: var(--cream);
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+}
+.info-item p {
+    color: var(--light-brown);
+    font-size: 0.9rem;
+}
+.landing-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4e4540 0%, #080808 50%, #3E2723 100%);
+    padding: 2rem 1rem;
+    position: relative;
+    overflow: hidden;
+}
+.landing-page::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(201, 153, 70, 0.15) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    border-radius: 50%;
+}
+.landing-page::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(160, 130, 109, 0.1) 0%, transparent 70%);
+    bottom: -80px;
+    left: -80px;
+    border-radius: 50%;
+}
+.landing-container {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    animation: fadeInUp 0.6s ease;
+}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.landing-logo {
+    margin-bottom: 1.5rem;
+}
+.landing-logo i {
+    font-size: 4.5rem;
+    color: var(--accent-orange);
+    text-shadow: 0 0 30px rgba(201, 153, 70, 0.4);
+}
+.landing-title {
+    font-size: 2.8rem;
+    color: var(--accent-orange);
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 15px rgba(0,0,0,0.5);
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.landing-subtitle {
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 2.5rem;
+    opacity: 0.85;
+}
+.role-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 1rem;
+}
+.role-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+.role-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-brown), var(--accent-orange));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.role-card:hover::before {
+    opacity: 1;
+}
+.role-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 20px 50px rgba(201, 153, 70, 0.2);
+    border-color: var(--accent-orange);
+}
+.role-card .role-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(201, 153, 70, 0.1);
+    border: 2px solid rgba(201, 153, 70, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    transition: all 0.3s ease;
+}
+.role-card:hover .role-icon {
+    background: rgba(201, 153, 70, 0.2);
+    border-color: var(--accent-orange);
+    transform: scale(1.1);
+}
+.role-card .role-icon i {
+    font-size: 2.2rem;
+    color: var(--accent-orange);
+}
+.role-card h3 {
+    font-size: 1.5rem;
+    color: var(--cream);
+    margin-bottom: 0.6rem;
+}
+.role-card p {
+    color: var(--light-brown);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+.role-card .role-btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    border: 2px solid var(--accent-orange);
+    background: transparent;
+    color: var(--accent-orange);
+    cursor: pointer;
+}
+.role-card:hover .role-btn {
+    background: var(--accent-orange);
+    color: var(--dark-brown);
+    box-shadow: 0 0 20px rgba(201, 153, 70, 0.4);
+}
+.role-card.admin-card .role-btn {
+    border-color: var(--primary-brown);
+    color: var(--primary-brown);
+}
+.role-card.admin-card:hover .role-btn {
+    background: var(--primary-brown);
+    color: var(--white);
+    box-shadow: 0 0 20px rgba(160, 130, 109, 0.4);
+}
+.landing-footer {
+    margin-top: 3rem;
+    color: var(--light-brown);
+    font-size: 0.85rem;
+    opacity: 0.7;
+}
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #4e4540 0%, #080808 50%, #3E2723 100%);
+    padding: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+.login-page::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(201, 153, 70, 0.15) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    border-radius: 50%;
+}
+.login-container {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 2.5rem;
+    border-radius: 24px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 440px;
+    border: 1px solid var(--glass-border);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.5s ease;
+}
+.login-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-brown), var(--accent-orange));
+}
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.login-header .login-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(201, 153, 70, 0.1);
+    border: 2px solid rgba(201, 153, 70, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+}
+.login-header i {
+    font-size: 2.5rem;
+    color: var(--accent-orange);
+}
+.login-header h1 {
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+.login-header p {
+    color: var(--light-brown);
+    font-size: 0.95rem;
+}
+.login-form .form-group {
+    margin-bottom: 1.2rem;
+}
+.login-form label {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--cream);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+.login-form input {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--glass-border);
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+    border-radius: 12px;
+    font-size: 1rem;
+    color: var(--white);
+    transition: all 0.3s ease;
+}
+.login-form input:focus {
+    outline: none;
+    border-color: var(--accent-orange);
+    background: rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 15px rgba(201, 153, 70, 0.2);
+}
+.login-btn {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--primary-brown), var(--accent-orange));
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(4px);
+    letter-spacing: 0.5px;
+}
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(201, 153, 70, 0.4);
+}
+.back-link {
+    text-align: center;
+    margin-top: 1.5rem;
+}
+.back-link a {
+    color: var(--accent-orange);
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+.back-link a:hover {
+    color: var(--cream);
+    text-decoration: underline;
+}
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+}
+.sidebar {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--cream);
+    padding: 1.8rem 1rem;
+    border-right: 1px solid var(--glass-border);
+}
+.sidebar-header {
+    text-align: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: 1.5rem;
+}
+.sidebar-header i {
+    font-size: 2.5rem;
+    color: var(--accent-orange);
+    margin-bottom: 0.4rem;
+}
+.sidebar-header h2 {
+    font-size: 1.3rem;
+    color: var(--white);
+}
+.sidebar-header p {
+    color: var(--light-brown);
+    font-size: 0.9rem;
+}
+.sidebar-menu {
+    list-style: none;
+}
+.sidebar-menu li {
+    margin-bottom: 0.4rem;
+}
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.9rem;
+    color: var(--cream);
+    text-decoration: none;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+    font-size: 0.95rem;
+}
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--accent-orange);
+    color: var(--accent-orange);
+}
+.sidebar-menu i {
+    width: 22px;
+}
+.main-content {
+    padding: 1.5rem;
+    width: 100%;
+    overflow-x: hidden;
+}
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--glass-border);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.top-bar h1 {
+    color: var(--accent-orange);
+    font-size: 1.5rem;
+    margin: 0;
+}
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--cream);
+    font-size: 0.95rem;
+    flex-wrap: wrap;
+}
+.user-info i {
+    font-size: 1.8rem;
+    color: var(--accent-orange);
+}
+.logout-btn {
+    background: var(--danger);
+    color: var(--white);
+    border: 1px solid var(--glass-border);
+    padding: 0.4rem 1.2rem;
+    border-radius: 20px;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+.logout-btn:hover {
+    box-shadow: 0 0 10px rgba(239, 83, 80, 0.5);
+}
+.admin-mobile-toggle {
+    display: none;
+    background: var(--primary-brown);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+.admin-mobile-nav-dropdown {
+    display: none;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    width: 100%;
+}
+.admin-mobile-nav-dropdown.active {
+    display: block;
+}
+.admin-mobile-nav-dropdown ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.admin-mobile-nav-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem;
+    color: var(--cream);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+.admin-mobile-nav-dropdown a:hover,
+.admin-mobile-nav-dropdown a.active {
+    background: rgba(255,255,255,0.1);
+    color: var(--accent-orange);
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+.stat-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 1.2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+.stat-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border);
+    flex-shrink: 0;
+}
+.stat-icon.sales { color: #64B5F6; }
+.stat-icon.orders { color: #81C784; }
+.stat-icon.products { color: #FFB74D; }
+.stat-icon.revenue { color: #F06292; }
+.stat-info h3 {
+    color: var(--white);
+    font-size: 1.5rem;
+    margin-bottom: 0.15rem;
+}
+.stat-info p {
+    color: var(--light-brown);
+    font-size: 0.85rem;
+}
+.content-section {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--glass-border);
+    margin-bottom: 1.5rem;
+    width: 100%;
+    overflow: hidden;
+}
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.section-header h2 {
+    color: var(--accent-orange);
+    font-size: 1.3rem;
+}
+.data-table {
+    width: 100%;
+    overflow-x: hidden;
+    display: block;
+}
+.data-table table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 100%;
+}
+.data-table th,
+.data-table td {
+    padding: 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid var(--glass-border);
+    color: var(--cream);
+    font-size: 0.9rem;
+    white-space: normal;
+    word-wrap: break-word;
+}
+.data-table th {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--accent-orange);
+    font-weight: 600;
+}
+.data-table tr:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+.status {
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.2);
+    display: inline-block;
+}
+.status.completed { background: rgba(102, 187, 106, 0.2); color: #81C784; }
+.status.pending { background: rgba(255, 167, 38, 0.2); color: #FFB74D; }
+.status.cancelled { background: rgba(239, 83, 80, 0.2); color: #EF5350; }
+.status.in-stock { background: rgba(102, 187, 106, 0.2); color: #81C784; }
+.status.low-stock { background: rgba(255, 167, 38, 0.2); color: #FFB74D; }
+.status.out-of-stock { background: rgba(239, 83, 80, 0.2); color: #EF5350; }
+.payment-note {
+    display: block;
+    font-size: 0.7rem;
+    color: #FFB74D;
+    margin-top: 3px;
+    font-style: italic;
+    opacity: 0.85;
+}
+.action-btn {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 5px;
+    cursor: pointer;
+    margin-right: 0.25rem;
+    font-size: 0.8rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(4px);
+    color: var(--white);
+}
+.btn-edit { border-color: #64B5F6; color: #64B5F6; }
+.btn-delete { border-color: var(--danger); color: var(--danger); }
+.btn-confirm { border-color: #81C784; color: #81C784; }
+.btn-add {
+    background: var(--success);
+    color: white;
+    padding: 0.7rem 1.2rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+    font-size: 0.9rem;
+}
+.chart-container {
+    height: 280px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-orange);
+    border: 1px solid var(--glass-border);
+}
+.dashboard-section {
+    display: none;
+}
+.dashboard-section.active {
+    display: block;
+}
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+.modal.active {
+    display: flex;
+}
+.modal-content {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 1.8rem;
+    border-radius: 20px;
+    max-width: 550px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.2rem;
+}
+.modal-header h2 {
+    color: var(--accent-orange);
+    font-size: 1.4rem;
+}
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--cream);
+}
+.close-modal:hover {
+    color: var(--danger);
+}
+.notification {
+    position: fixed;
+    top: 70px;
+    right: 20px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    color: white;
+    padding: 0.9rem 1.8rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    z-index: 3000;
+    display: none;
+    animation: slideIn 0.3s ease;
+    max-width: 350px;
+    font-size: 0.9rem;
+}
+.notification.active {
+    display: block;
+}
+.notification.error {
+    border-color: var(--danger);
+    color: #EF5350;
+}
+@keyframes slideIn {
+    from { transform: translateX(400px); }
+    to { transform: translateX(0); }
+}
+.cart-modal .product-item {
+    display: flex;
+    gap: 0.8rem;
+    padding: 0.8rem;
+    border-bottom: 1px solid var(--glass-border);
+    align-items: center;
+}
+.cart-modal .product-item img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+}
+.cart-modal .product-info {
+    flex: 1;
+    color: var(--cream);
+}
+.cart-modal .product-info h4 {
+    color: var(--white);
+    font-size: 0.95rem;
+}
+.cart-modal .product-quantity {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.cart-modal .product-quantity button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--glass-border);
+    background: var(--primary-brown);
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+.cart-total {
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--glass-border);
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--accent-orange);
+    display: flex;
+    justify-content: space-between;
+}
+.empty-state {
+    text-align: center;
+    padding: 2.5rem;
+    color: var(--light-brown);
+}
+.empty-state i {
+    font-size: 3.5rem;
+    margin-bottom: 0.8rem;
+    color: var(--beige);
+}
+.empty-state p {
+    font-size: 0.95rem;
+}
+.checkout-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+}
+.faq-sticky-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, var(--primary-brown), var(--accent-orange));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(201, 153, 70, 0.5);
+    border: 2px solid var(--glass-border);
+    z-index: 999;
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+}
+.faq-sticky-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 35px rgba(201, 153, 70, 0.7);
+}
+.faq-sticky-btn i {
+    font-size: 1.8rem;
+    color: var(--white);
+}
+.faq-sticky-btn .tooltip {
+    position: absolute;
+    right: 75px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    color: var(--cream);
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    font-size: 0.85rem;
+}
+.faq-sticky-btn:hover .tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+@keyframes pulse {
+    0% { box-shadow: 0 8px 25px rgba(201, 153, 70, 0.5); }
+    50% { box-shadow: 0 8px 35px rgba(201, 153, 70, 0.8); }
+    100% { box-shadow: 0 8px 25px rgba(201, 153, 70, 0.5); }
+}
+.faq-modal {
+    display: none;
+    position: fixed;
+    bottom: 110px;
+    right: 25px;
+    width: 380px;
+    max-height: 450px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    z-index: 998;
+    overflow: hidden;
+    animation: slideUp 0.3s ease;
+}
+.faq-modal.active {
+    display: block;
+}
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.faq-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem;
+    border-bottom: 1px solid var(--glass-border);
+    background: rgba(201, 153, 70, 0.1);
+}
+.faq-modal-header h3 {
+    color: var(--accent-orange);
+    font-size: 1.2rem;
+}
+.faq-modal-header .close-faq {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    color: var(--cream);
+    transition: color 0.3s ease;
+}
+.faq-modal-header .close-faq:hover {
+    color: var(--danger);
+}
+.faq-modal-body {
+    padding: 1.2rem;
+    max-height: 320px;
+    overflow-y: auto;
+}
+.faq-item {
+    margin-bottom: 0.8rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+.faq-question {
+    width: 100%;
+    padding: 0.9rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    color: var(--cream);
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+.faq-question:hover {
+    background: rgba(201, 153, 70, 0.2);
+}
+.faq-question i {
+    transition: transform 0.3s ease;
+    color: var(--accent-orange);
+}
+.faq-question.active i {
+    transform: rotate(180deg);
+}
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    background: rgba(0, 0, 0, 0.2);
+}
+.faq-answer-content {
+    padding: 0.9rem;
+    color: var(--light-brown);
+    line-height: 1.5;
+    font-size: 0.88rem;
+}
+.faq-answer.active {
+    max-height: 200px;
+}
+.faq-modal-footer {
+    padding: 0.9rem 1.2rem;
+    border-top: 1px solid var(--glass-border);
+    text-align: center;
+}
+.faq-modal-footer p {
+    color: var(--light-brown);
+    font-size: 0.85rem;
+}
+.faq-modal-footer a {
+    color: var(--accent-orange);
+    text-decoration: none;
+    font-weight: 600;
+}
+.faq-modal-footer a:hover {
+    text-decoration: underline;
+}
+.faq-modal-body::-webkit-scrollbar {
+    width: 5px;
+}
+.faq-modal-body::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+.faq-modal-body::-webkit-scrollbar-thumb {
+    background: var(--accent-orange);
+    border-radius: 10px;
+}
+.report-card {
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.report-card:hover {
+    border-color: var(--accent-orange);
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(201, 153, 70, 0.2);
+}
+.report-card i {
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+}
+.report-card h3 {
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+.report-card p {
+    color: var(--light-brown);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+.report-btn {
+    background: var(--success);
+    color: white;
+    border: 1px solid var(--glass-border);
+    padding: 0.7rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    backdrop-filter: blur(4px);
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+.report-btn:hover {
+    box-shadow: 0 0 15px rgba(102, 187, 106, 0.5);
+    transform: scale(1.05);
+}
+.report-btn.generating {
+    opacity: 0.7;
+    cursor: not-allowed;
+    animation: pulseBtn 1s infinite;
+}
+@keyframes pulseBtn {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+@media (max-width: 1024px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+    .sidebar {
+        display: none;
+    }
+    .admin-mobile-toggle {
+        display: block;
+    }
+    .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .user-info {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 0.5rem;
+    }
+}
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    .mobile-menu {
+        display: block;
+    }
+    .navbar .container {
+        padding: 0 12px;
+    }
+    .logo {
+        font-size: 1.1rem;
+    }
+    .logo i {
+        font-size: 1.3rem;
+    }
+    .nav-icons {
+        gap: 1rem;
+    }
+    .nav-icons i {
+        font-size: 1.1rem;
+    }
+    .landing-title {
+        font-size: 2rem;
+    }
+    .role-cards {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    .role-card {
+        padding: 2rem 1.5rem;
+    }
+    .hero {
+        padding: 2rem 0;
+    }
+    .hero::before {
+        font-size: 6rem;
+    }
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        text-align: center;
+    }
+    .hero-text h1 {
+        font-size: 1.8rem;
+    }
+    .hero-text p {
+        font-size: 1rem;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+    .hero-image {
+        order: -1;
+    }
+    .categories {
+        padding: 2rem 0;
+    }
+    .category-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+    .category-card {
+        padding: 1.5rem;
+    }
+    .category-card img {
+        height: 160px;
+    }
+    .featured-products {
+        padding: 2rem 0;
+    }
+    .section-title {
+        font-size: 1.6rem;
+        margin-bottom: 2rem;
+    }
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+    .product-card {
+        padding: 1rem;
+    }
+    .product-card img {
+        height: 160px;
+    }
+    .features-preview {
+        padding: 2rem 0;
+    }
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    .feature-item {
+        padding: 1.2rem;
+    }
+    .feature-item i {
+        font-size: 2rem;
+    }
+    .page-header {
+        padding: 2.5rem 0;
+    }
+    .page-header h1 {
+        font-size: 2rem;
+    }
+    .about-content {
+        padding: 2rem 0;
+    }
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .about-text h2 {
+        font-size: 1.6rem;
+    }
+    .catalog-section {
+        padding: 2rem 0;
+    }
+    .catalog-filters {
+        justify-content: center;
+    }
+    .filter-btn {
+        font-size: 0.85rem;
+        padding: 0.45rem 1rem;
+    }
+    .catalog-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+    .services-section {
+        padding: 2rem 0;
+    }
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+    .service-card {
+        padding: 1.5rem;
+    }
+    .service-card img {
+        height: 160px;
+    }
+    .contact-section {
+        padding: 2rem 0;
+    }
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .contact-form,
+    .contact-info {
+        padding: 1.5rem;
+    }
+    .contact-form h2,
+    .contact-info h2 {
+        font-size: 1.3rem;
+    }
+    .footer {
+        padding: 2rem 0 1rem;
+    }
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    .main-content {
+        padding: 1rem;
+    }
+    .top-bar h1 {
+        font-size: 1.3rem;
+        width: 100%;
+    }
+    .user-info {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .logout-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+        margin-bottom: 1rem;
+    }
+    .stat-card {
+        padding: 1rem;
+        width: 100%;
+    }
+    .stat-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.1rem;
+    }
+    .stat-info h3 {
+        font-size: 1.2rem;
+    }
+    .content-section {
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+    }
+    .section-header h2 {
+        font-size: 1.2rem;
+    }
+    .btn-add {
+        width: 100%;
+        text-align: center;
+    }
+    .data-table table {
+        display: block;
+    }
+    .data-table thead {
+        display: none;
+    }
+    .data-table tr {
+        display: block;
+        margin-bottom: 1rem;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid var(--glass-border);
+        border-radius: 10px;
+        padding: 1rem;
+    }
+    .data-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem 0;
+        border: none;
+        font-size: 0.85rem;
+    }
+    .data-table td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: var(--accent-orange);
+        margin-right: 1rem;
+    }
+    .data-table td:last-child {
+        justify-content: flex-end;
+    }
+    .chart-container {
+        height: 220px;
+    }
+    .checkout-form-grid {
+        grid-template-columns: 1fr;
+    }
+    .modal-content {
+        padding: 1.5rem;
+        max-width: 95%;
+        margin: 1rem;
+    }
+    .cart-modal .product-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    .cart-modal .product-item img {
+        width: 100px;
+        height: 100px;
+    }
+    .cart-modal .product-quantity {
+        justify-content: center;
+        margin: 0.5rem 0;
+    }
+    .notification {
+        top: 65px;
+        right: 10px;
+        left: 10px;
+        max-width: none;
+        text-align: center;
+        font-size: 0.85rem;
+        padding: 0.8rem 1.5rem;
+    }
+    .faq-sticky-btn {
+        bottom: 20px;
+        right: 20px;
+        width: 60px;
+        height: 60px;
+    }
+    .faq-sticky-btn i {
+        font-size: 1.6rem;
+    }
+    .faq-sticky-btn .tooltip {
+        display: none;
+    }
+    .faq-modal {
+        bottom: 95px;
+        right: 15px;
+        left: 15px;
+        width: auto;
+        max-height: 400px;
+    }
+    .login-container {
+        padding: 2rem;
+    }
+    .search-modal {
+        padding-top: 60px;
+    }
+    .search-input-wrapper {
+        flex-direction: column;
+    }
+    .search-input-wrapper button {
+        width: 100%;
+    }
+}
+@media (max-width: 480px) {
+    .container {
+        padding: 0 10px;
+    }
+    .hero-text h1 {
+        font-size: 1.6rem;
+    }
+    .hero-text p {
+        font-size: 0.95rem;
+    }
+    .btn-primary {
+        padding: 0.8rem 1.5rem;
+        font-size: 0.95rem;
+    }
+    .btn-secondary {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+    .category-card img,
+    .product-card img,
+    .service-card img {
+        height: 140px;
+    }
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    .section-title {
+        font-size: 1.4rem;
+    }
+    .page-header h1 {
+        font-size: 1.8rem;
+    }
+    .stat-card {
+        flex-direction: row;
+        text-align: left;
+    }
+    .data-table td {
+        font-size: 0.8rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+    }
+    .data-table td::before {
+        margin-bottom: 0.2rem;
+    }
+    .top-bar h1 {
+        font-size: 1.2rem;
+    }
+    .stat-info h3 {
+        font-size: 1.1rem;
+    }
+    .content-section {
+        padding: 0.8rem;
+    }
+    .admin-mobile-nav-dropdown a {
+        padding: 0.6rem;
+        font-size: 0.9rem;
+    }
+    .landing-title {
+        font-size: 1.6rem;
+    }
+    .landing-logo i {
+        font-size: 3.5rem;
+    }
+    .role-card .role-icon {
+        width: 65px;
+        height: 65px;
+    }
+    .role-card .role-icon i {
+        font-size: 1.8rem;
+    }
+}
+</style>
+</head>
+<body>
+<div id="notification" class="notification"></div>
+<div id="searchModal" class="search-modal">
+<button class="close-search" onclick="closeSearch()">&times;</button>
+<div class="search-container">
+<div class="search-input-wrapper">
+<input type="text" id="searchInput" placeholder="Search grooming products..." onkeyup="performSearch()">
+<button onclick="performSearch()"><i class="fas fa-search"></i> Search</button>
+</div>
+<div id="searchResults" class="search-results"></div>
+</div>
+</div>
+<div class="faq-sticky-btn" onclick="toggleFAQ()">
+<i class="fas fa-question"></i>
+<span class="tooltip">Need Help?</span>
+</div>
+<div id="faqModal" class="faq-modal">
+<div class="faq-modal-header">
+<h3><i class="fas fa-question-circle"></i> Frequently Asked Questions</h3>
+<button class="close-faq" onclick="toggleFAQ()">&times;</button>
+</div>
+<div class="faq-modal-body">
+<div class="faq-item">
+<button class="faq-question" onclick="toggleFAQItem(this)">
+<span>What grooming services do you offer?</span>
+<i class="fas fa-chevron-down"></i>
+</button>
+<div class="faq-answer">
+<div class="faq-answer-content">
+We offer Full Grooming (Bath, Cut, Nails), Bath & Brush, Nail Trimming, and De-shedding treatments for all breeds.
+</div>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="toggleFAQItem(this)">
+<span>Do I need an appointment?</span>
+<i class="fas fa-chevron-down"></i>
+</button>
+<div class="faq-answer">
+<div class="faq-answer-content">
+Walk-ins are welcome, but appointments are highly recommended to ensure your pet gets immediate attention.
+</div>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="toggleFAQItem(this)">
+<span>What brands of shampoo do you use?</span>
+<i class="fas fa-chevron-down"></i>
+</button>
+<div class="faq-answer">
+<div class="faq-answer-content">
+We use premium, hypoallergenic shampoos suitable for sensitive skin, including oatmeal-based and medicated options.
+</div>
+</div>
+</div>
+<div class="faq-item">
+<button class="faq-question" onclick="toggleFAQItem(this)">
+<span>How can I contact customer support?</span>
+<i class="fas fa-chevron-down"></i>
+</button>
+<div class="faq-answer">
+<div class="faq-answer-content">
+You can reach us via phone or email listed on our Contact page. We are managed by BSIS students of Manila Business College.
+</div>
+</div>
+</div>
+</div>
+<div class="faq-modal-footer">
+<p>Still have questions? <a href="#" onclick="toggleFAQ()">Contact Us</a></p>
+</div>
+</div>
+<div id="mobileNav" class="mobile-nav">
+<ul>
+<li><a onclick="handleMobileNavClick('home')" class="active">Home</a></li>
+<li><a onclick="handleMobileNavClick('about')">About</a></li>
+<li><a onclick="handleMobileNavClick('features')">Features</a></li>
+<li><a onclick="handleMobileNavClick('catalog')">Catalog</a></li>
+<li><a onclick="handleMobileNavClick('services')">Services</a></li>
+<li><a onclick="handleMobileNavClick('contact')">Contact</a></li>
+</ul>
+</div>
+<nav class="navbar" id="mainNav" style="display: none;">
+<div class="container">
+<div class="logo" onclick="showPage('home')">
+<i class="fas fa-paw"></i>
+<span>PawCare MBC</span>
+</div>
+<ul class="nav-links">
+<li><a onclick="showPage('home')" class="nav-link active">Home</a></li>
+<li><a onclick="showPage('about')" class="nav-link">About</a></li>
+<li><a onclick="showPage('features')" class="nav-link">Features</a></li>
+<li><a onclick="showPage('catalog')" class="nav-link">Catalog</a></li>
+<li><a onclick="showPage('services')" class="nav-link">Services</a></li>
+<li><a onclick="showPage('contact')" class="nav-link">Contact</a></li>
+</ul>
+<div class="nav-icons">
+<i class="fas fa-search" onclick="openSearch()"></i>
+<i class="fas fa-shopping-cart" onclick="showCart()" style="position: relative;">
+<span id="cartCount" class="cart-count">0</span>
+</i>
+<i class="fas fa-bars mobile-menu" onclick="toggleMobileNav()"></i>
+</div>
+</div>
+</nav>
+<section id="landing" class="page-section active">
+<div class="landing-page">
+<div class="landing-container">
+<div class="landing-logo">
+<i class="fas fa-cut"></i>
+</div>
+<h1 class="landing-title">PawCare Pet Grooming</h1>
+<p class="landing-subtitle">Professional Grooming Management System by BSIS Manila Business College</p>
+<div class="role-cards">
+<div class="role-card customer-card" onclick="goToCustomerSite()">
+<div class="role-icon">
+<i class="fas fa-dog"></i>
+</div>
+<h3>Client Portal</h3>
+<p>Book grooming appointments, buy premium pet care products, and manage your pet's profile.</p>
+<button class="role-btn">BOOK NOW</button>
+</div>
+<div class="role-card admin-card" onclick="showPage('admin-login')">
+<div class="role-icon">
+<i class="fas fa-user-shield"></i>
+</div>
+<h3>Admin Staff</h3>
+<p>Access the dashboard to manage schedules, inventory, sales, and generate business reports.</p>
+<button class="role-btn">ADMIN LOGIN</button>
+</div>
+</div>
+<div class="landing-footer">
+<p>© 2026 PawCare Pet Grooming | Developed by BSIS - Manila Business College</p>
+</div>
+</div>
+</div>
+</section>
+<section id="home" class="page-section">
+<section class="hero">
+<div class="container">
+<div class="hero-content">
+<div class="hero-text">
+<h1>Expert Care for Your Furry Friends</h1>
+<p>Premium grooming services, organic shampoos, and high-quality accessories – because your pets deserve the best.</p>
+<button class="btn-primary" onclick="showPage('catalog')">VIEW PRODUCTS</button>
+</div>
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80" alt="Happy Dog Grooming">
+</div>
+</div>
+</div>
+</section>
+<section class="categories">
+<div class="container">
+<div class="category-grid">
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=500&q=80" alt="Dog Grooming">
+<h3>DOG GROOMING</h3>
+<button class="btn-secondary" onclick="filterCatalog('dogs')">SHOP NOW</button>
+</div>
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=500&q=80" alt="Cat Care">
+<h3>CAT CARE</h3>
+<button class="btn-secondary" onclick="filterCatalog('cats')">SHOP NOW</button>
+</div>
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1591946614720-90a587da4a36?auto=format&fit=crop&w=500&q=80" alt="Tools">
+<h3>GROOMING TOOLS</h3>
+<button class="btn-secondary" onclick="filterCatalog('accessories')">SHOP NOW</button>
+</div>
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=500&q=80" alt="Shampoo">
+<h3>SHAMPOOS & TREATS</h3>
+<button class="btn-secondary" onclick="filterCatalog('food')">SHOP NOW</button>
+</div>
+</div>
+</div>
+</section>
+<section class="featured-products">
+<div class="container">
+<h2 class="section-title">TOP SELLERS</h2>
+<div class="products-grid" id="featuredProducts">
+</div>
+</div>
+</section>
+<section class="features-preview">
+<div class="container">
+<h2 class="section-title">WHY CHOOSE PAWCARE</h2>
+<div class="features-grid">
+<div class="feature-item">
+<i class="fas fa-certificate"></i>
+<h4>Certified Groomers</h4>
+<p>Trained professionals</p>
+</div>
+<div class="feature-item">
+<i class="fas fa-heart"></i>
+<h4>Gentle Handling</h4>
+<p>Stress-free experience</p>
+</div>
+<div class="feature-item">
+<i class="fas fa-leaf"></i>
+<h4>Organic Products</h4>
+<p>Safe for sensitive skin</p>
+</div>
+<div class="feature-item">
+<i class="fas fa-headset"></i>
+<h4>Easy Booking</h4>
+<p>Online & Walk-in</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="about" class="page-section">
+<div class="page-header">
+<div class="container">
+<h1>ABOUT US</h1>
+<p>A Project by BSIS Students of Manila Business College</p>
+</div>
+</div>
+<section class="about-content">
+<div class="container">
+<div class="about-grid">
+<div class="about-text">
+<h2>Our Mission</h2>
+<p>PawCare Pet Grooming is dedicated to providing top-tier grooming services and high-quality pet products. As a project developed by the BSIS department of Manila Business College, we aim to modernize pet care management through technology.</p>
+<p>We believe that every pet deserves to look and feel their best. Our system streamlines the booking and purchasing process for pet owners while helping groomers manage their business efficiently.</p>
+<h3>Our Values</h3>
+<ul class="values-list">
+<li><i class="fas fa-heart"></i> Compassion for Animals</li>
+<li><i class="fas fa-check-circle"></i> Professional Excellence</li>
+<li><i class="fas fa-laptop-code"></i> Technological Innovation</li>
+<li><i class="fas fa-users"></i> Customer Satisfaction</li>
+</ul>
+</div>
+<div class="about-image">
+<img src="mbcteam.jpg" alt="Grooming Team">
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="features" class="page-section">
+<div class="page-header">
+<div class="container">
+<h1>SYSTEM FEATURES</h1>
+<p>Smart Solutions for Pet Care</p>
+</div>
+</div>
+<section class="services-section">
+<div class="container">
+<div class="services-grid">
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=500&q=80" alt="Booking">
+<h3>Online Booking</h3>
+<p>Schedule grooming appointments easily through our system. No more long waits.</p>
+</div>
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=500&q=80" alt="Inventory">
+<h3>Product Catalog</h3>
+<p>Browse and buy premium shampoos, brushes, and treats directly from our inventory.</p>
+</div>
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1591946614720-90a587da4a36?auto=format&fit=crop&w=500&q=80" alt="Management">
+<h3>Admin Dashboard</h3>
+<p>Real-time tracking of sales, inventory levels, and customer appointments.</p>
+</div>
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=500&q=80" alt="Reports">
+<h3>Digital Reports</h3>
+<p>Generate PDF and Excel reports for business analysis and record keeping.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="catalog" class="page-section">
+<div class="page-header">
+<div class="container">
+<h1>PRODUCT CATALOG</h1>
+<p>Premium Grooming Supplies & Accessories</p>
+</div>
+</div>
+<section class="catalog-section">
+<div class="container">
+<div class="catalog-filters">
+<button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+<button class="filter-btn" onclick="filterProducts('dogs')">Dogs</button>
+<button class="filter-btn" onclick="filterProducts('cats')">Cats</button>
+<button class="filter-btn" onclick="filterProducts('food')">Shampoos/Treats</button>
+<button class="filter-btn" onclick="filterProducts('toys')">Toys</button>
+<button class="filter-btn" onclick="filterProducts('accessories')">Tools/Gear</button>
+</div>
+<div class="catalog-grid" id="catalogProducts">
+</div>
+</div>
+</section>
+</section>
+<section id="services" class="page-section">
+<div class="page-header">
+<div class="container">
+<h1>OUR SERVICES</h1>
+<p>Complete Grooming Packages</p>
+</div>
+</div>
+<section class="services-section">
+<div class="container">
+<div class="services-grid">
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=500&q=80" alt="Full Grooming">
+<h3>Full Grooming Package</h3>
+<p>Bath, haircut, nail trimming, ear cleaning, and anal gland expression.</p>
+</div>
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=500&q=80" alt="Bath & Brush">
+<h3>Bath & Brush</h3>
+<p>Deep cleansing bath with premium shampoo and thorough brushing.</p>
+</div>
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1591946614720-90a587da4a36?auto=format&fit=crop&w=500&q=80" alt="Nail Trim">
+<h3>Nail Trimming</h3>
+<p>Safe and quick nail clipping and filing to keep paws healthy.</p>
+</div>
+<div class="service-card">
+<img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=500&q=80" alt="De-shedding">
+<h3>De-shedding Treatment</h3>
+<p>Specialized treatment to reduce loose fur and keep your home clean.</p>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="contact" class="page-section">
+<div class="page-header">
+<div class="container">
+<h1>CONTACT US</h1>
+<p>Get in Touch with PawCare</p>
+</div>
+</div>
+<section class="contact-section">
+<div class="container">
+<div class="contact-grid">
+<div class="contact-form">
+<h2>Send Us a Message</h2>
+<form id="contactForm">
+<div class="form-group">
+<label>Your Name</label>
+<input type="text" id="contactName" placeholder="Enter your full name" required>
+</div>
+<div class="form-group">
+<label>Email</label>
+<input type="email" id="contactEmail" placeholder="Enter your email address" required>
+</div>
+<div class="form-group">
+<label>Subject</label>
+<input type="text" id="contactSubject" placeholder="How can we help?" required>
+</div>
+<div class="form-group">
+<label>Message</label>
+<textarea id="contactMessage" rows="5" placeholder="Your message..." required></textarea>
+</div>
+<button type="submit" class="btn-primary">SEND MESSAGE</button>
+</form>
+</div>
+<div class="contact-info">
+<h2>Get In Touch</h2>
+<div class="info-item">
+<i class="fas fa-map-marker-alt"></i>
+<div>
+<h4>Address</h4>
+<p>Manila Business College<br>BSIS Department<br>Manila, Philippines</p>
+</div>
+</div>
+<div class="info-item">
+<i class="fas fa-phone"></i>
+<div>
+<h4>Phone</h4>
+<p>+63 912 345 6789</p>
+</div>
+</div>
+<div class="info-item">
+<i class="fas fa-envelope"></i>
+<div>
+<h4>Email</h4>
+<p>support@pawcare-mbc.edu.ph</p>
+</div>
+</div>
+<div class="info-item">
+<i class="fas fa-clock"></i>
+<div>
+<h4>Business Hours</h4>
+<p>Mon - Sat: 9:00 AM - 6:00 PM</p>
+<p>Sunday: Closed</p>
+</div>
+</div>
+<img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80" alt="Contact Us" style="width: 100%; border-radius: 15px; margin-top: 1.5rem; border: 1px solid var(--glass-border);">
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="admin-login" class="page-section">
+<div class="login-page">
+<div class="login-container">
+<div class="login-header">
+<div class="login-icon-wrapper">
+<i class="fas fa-cut"></i>
+</div>
+<h1>Admin Login</h1>
+<p>PawCare Management System</p>
+</div>
+<form class="login-form" id="loginForm">
+<div class="form-group">
+<label><i class="fas fa-user"></i> Username</label>
+<input type="text" id="username" placeholder="Enter username" required>
+</div>
+<div class="form-group">
+<label><i class="fas fa-lock"></i> Password</label>
+<input type="password" id="password" placeholder="Enter password" required>
+</div>
+<button type="submit" class="login-btn"><i class="fas fa-sign-in-alt"></i> LOGIN</button>
+</form>
+<div class="back-link">
+<a onclick="showPage('landing')"><i class="fas fa-arrow-left"></i> Back to Welcome Page</a>
+</div>
+</div>
+</div>
+</section>
+<section id="admin-dashboard" class="page-section">
+<div class="dashboard-container">
+<aside class="sidebar">
+<div class="sidebar-header">
+<i class="fas fa-cut"></i>
+<h2>PawCare Admin</h2>
+<p>BSIS MBC Panel</p>
+</div>
+<ul class="sidebar-menu">
+<li><a onclick="showDashboardSection('dashboard')" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+<li><a onclick="showDashboardSection('sales')"><i class="fas fa-shopping-cart"></i> Sales</a></li>
+<li><a onclick="showDashboardSection('inventory')"><i class="fas fa-boxes"></i> Inventory</a></li>
+<li><a onclick="showDashboardSection('products')"><i class="fas fa-box"></i> Products</a></li>
+<li><a onclick="showDashboardSection('analytics')"><i class="fas fa-chart-line"></i> Analytics</a></li>
+<li><a onclick="showDashboardSection('reports')"><i class="fas fa-file-alt"></i> Reports</a></li>
+<li><a onclick="showPage('landing')"><i class="fas fa-arrow-left"></i> Back to Site</a></li>
+</ul>
+</aside>
+<main class="main-content">
+<div class="top-bar">
+<button class="admin-mobile-toggle" onclick="toggleAdminMobileNav()">
+<i class="fas fa-bars"></i> Menu
+</button>
+<h1 id="page-title">Dashboard Overview</h1>
+<div class="user-info">
+<i class="fas fa-user-circle"></i>
+<span>Admin User</span>
+<button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+</div>
+</div>
+<div id="adminMobileNav" class="admin-mobile-nav-dropdown">
+<ul>
+<li><a onclick="showDashboardSection('dashboard')" id="mobile-dash" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+<li><a onclick="showDashboardSection('sales')" id="mobile-sales"><i class="fas fa-shopping-cart"></i> Sales</a></li>
+<li><a onclick="showDashboardSection('inventory')" id="mobile-inventory"><i class="fas fa-boxes"></i> Inventory</a></li>
+<li><a onclick="showDashboardSection('products')" id="mobile-products"><i class="fas fa-box"></i> Products</a></li>
+<li><a onclick="showDashboardSection('analytics')" id="mobile-analytics"><i class="fas fa-chart-line"></i> Analytics</a></li>
+<li><a onclick="showDashboardSection('reports')" id="mobile-reports"><i class="fas fa-file-alt"></i> Reports</a></li>
+<li><a onclick="showPage('landing')" id="mobile-back"><i class="fas fa-arrow-left"></i> Back to Site</a></li>
+</ul>
+</div>
+<div id="dashboard" class="dashboard-section active">
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-icon sales"><i class="fas fa-peso-sign"></i></div>
+<div class="stat-info"><h3 id="totalSales">₱0.00</h3><p>Total Sales</p></div>
+</div>
+<div class="stat-card">
+<div class="stat-icon orders"><i class="fas fa-shopping-bag"></i></div>
+<div class="stat-info"><h3 id="totalOrders">0</h3><p>Total Orders</p></div>
+</div>
+<div class="stat-card">
+<div class="stat-icon products"><i class="fas fa-box"></i></div>
+<div class="stat-info"><h3 id="totalProducts">0</h3><p>Products</p></div>
+</div>
+<div class="stat-card">
+<div class="stat-icon revenue"><i class="fas fa-chart-line"></i></div>
+<div class="stat-info"><h3 id="revenueGrowth">+0%</h3><p>Revenue Growth</p></div>
+</div>
+</div>
+<div class="content-section">
+<div class="section-header"><h2>Recent Orders</h2></div>
+<div class="data-table">
+<table><thead><tr><th>Order ID</th><th>Customer</th><th>Product/Service</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+<tbody id="recentOrders"></tbody></table>
+</div>
+</div>
+</div>
+<div id="sales" class="dashboard-section">
+<div class="content-section">
+<div class="section-header"><h2>Sales Management</h2></div>
+<div class="data-table">
+<table><thead><tr><th>Sale ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody id="salesTable"></tbody></table>
+</div>
+</div>
+</div>
+<div id="inventory" class="dashboard-section">
+<div class="content-section">
+<div class="section-header"><h2>Inventory Management</h2></div>
+<div class="data-table">
+<table><thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Stock</th><th>Status</th><th>Last Updated</th></tr></thead>
+<tbody id="inventoryTable"></tbody></table>
+</div>
+</div>
+</div>
+<div id="products" class="dashboard-section">
+<div class="content-section">
+<div class="section-header"><h2>Products Management</h2><button class="btn-add" onclick="showModal('productModal')"><i class="fas fa-plus"></i> Add Product</button></div>
+<div class="data-table">
+<table><thead><tr><th>Product Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+<tbody id="productsTable"></tbody></table>
+</div>
+</div>
+</div>
+<div id="analytics" class="dashboard-section">
+<div class="stats-grid">
+<div class="stat-card">
+<div class="stat-icon sales"><i class="fas fa-eye"></i></div>
+<div class="stat-info"><h3 id="pageViews">0</h3><p>Page Views</p></div>
+</div>
+<div class="stat-card">
+<div class="stat-icon orders"><i class="fas fa-users"></i></div>
+<div class="stat-info"><h3 id="uniqueVisitors">0</h3><p>Unique Visitors</p></div>
+</div>
+<div class="stat-card">
+<div class="stat-icon products"><i class="fas fa-mouse-pointer"></i></div>
+<div class="stat-info"><h3 id="conversionRate">0%</h3><p>Conversion Rate</p></div>
+</div>
+</div>
+<div class="content-section">
+<div class="section-header"><h2>Sales Analytics</h2></div>
+<div class="chart-container">
+<div><i class="fas fa-chart-bar" style="font-size: 4rem; color: var(--accent-orange);"></i><p style="margin-top: 1rem;">Analytics will appear after sales</p></div>
+</div>
+</div>
+</div>
+<div id="reports" class="dashboard-section">
+<div class="content-section">
+<div class="section-header"><h2>Generate Reports</h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem;">
+<div class="report-card" onclick="generateReport('sales')">
+<i class="fas fa-file-pdf" style="color: #EF5350;"></i>
+<h3>Sales Report</h3>
+<p>Monthly sales summary with detailed transaction records</p>
+<button class="report-btn" id="btnSalesReport"><i class="fas fa-download"></i> Download PDF</button>
+</div>
+<div class="report-card" onclick="generateReport('inventory')">
+<i class="fas fa-file-excel" style="color: #66BB6A;"></i>
+<h3>Inventory Report</h3>
+<p>Current stock levels and product status overview</p>
+<button class="report-btn" id="btnInventoryReport"><i class="fas fa-download"></i> Download Excel</button>
+</div>
+<div class="report-card" onclick="generateReport('customers')">
+<i class="fas fa-file-alt" style="color: #A0826D;"></i>
+<h3>Customer Report</h3>
+<p>Customer analytics and purchase history</p>
+<button class="report-btn" id="btnCustomerReport"><i class="fas fa-download"></i> Download PDF</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</section>
+<div id="cartModal" class="modal cart-modal">
+<div class="modal-content">
+<div class="modal-header">
+<h2>Checkout Details</h2>
+<button class="close-modal" onclick="closeModal('cartModal')">&times;</button>
+</div>
+<div id="cartItems"></div>
+<div class="cart-total"><span>Total:</span><span id="cartTotal">₱0.00</span></div>
+<div style="margin-top: 1.5rem;">
+<h3 style="color: var(--accent-orange); margin-bottom: 1rem; font-size: 1.1rem;">Shipping Information</h3>
+<div class="checkout-form-grid">
+<div class="form-group"><label>Full Name</label><input type="text" id="customerName" placeholder="Enter your full name" required></div>
+<div class="form-group"><label>Phone Number</label><input type="tel" id="customerPhone" placeholder="09171234567" required></div>
+</div>
+<div class="form-group"><label>Email Address</label><input type="email" id="customerEmail" placeholder="email@example.com" required></div>
+<div class="form-group"><label>Complete Address</label><textarea id="customerAddress" rows="2" placeholder="House No., Street, Barangay, City" required style="width: 100%; padding: 0.7rem; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.3); backdrop-filter: blur(4px); border-radius: 10px; color: var(--cream);"></textarea></div>
+</div>
+<div class="form-group" style="margin-top: 1.2rem;">
+<label>Payment Method</label>
+<select id="paymentMethod" style="width: 100%; padding: 0.7rem; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.3); backdrop-filter: blur(4px); border-radius: 10px; color: var(--cream);">
+<option value="GCash">GCash</option>
+<option value="Maya">Maya</option>
+<option value="Credit Card">Credit Card</option>
+<option value="Bank Transfer">Bank Transfer</option>
+<option value="Cash on Delivery">Cash on Delivery</option>
+</select>
+</div>
+<button class="btn-primary" style="width: 100%; margin-top: 1rem;" onclick="checkout()">CONFIRM & CHECKOUT</button>
+</div>
+</div>
+<div id="productModal" class="modal">
+<div class="modal-content">
+<div class="modal-header">
+<h2>Add New Product</h2>
+<button class="close-modal" onclick="closeModal('productModal')">&times;</button>
+</div>
+<form id="productForm">
+<div class="form-group"><label>Product Name</label><input type="text" id="productName" required></div>
+<div class="form-group"><label>Category</label><select id="productCategory" style="width: 100%; padding: 0.7rem; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.3); backdrop-filter: blur(4px); border-radius: 10px; color: var(--cream);">
+<option value="dogs">Dogs</option><option value="cats">Cats</option><option value="food">Shampoos/Treats</option><option value="toys">Toys</option><option value="accessories">Tools/Gear</option></select></div>
+<div class="form-group"><label>Price (₱)</label><input type="number" id="productPrice" step="0.01" required></div>
+<div class="form-group"><label>Stock</label><input type="number" id="productStock" required></div>
+<div class="form-group"><label>Product Image</label>
+<div class="file-upload-wrapper">
+<label class="file-upload-label"><i class="fas fa-cloud-upload-alt"></i><span>Click to upload image from device</span><input type="file" id="productImageFile" class="file-upload-input" accept="image/*" onchange="previewImage()"></label>
+</div>
+<div id="imagePreview" class="image-preview"><img id="previewImg" src="" alt="Preview"></div>
+<p style="color: var(--light-brown); font-size: 0.8rem; margin-top: 0.4rem;">OR</p></div>
+<div class="form-group"><label>Image Filename (if using local file)</label><input type="text" id="productImageFilename" placeholder="product1.jpg"></div>
+<button type="submit" class="btn-primary">ADD PRODUCT</button>
+</form>
+</div>
+</div>
+<footer class="footer" id="mainFooter" style="display: none;">
+<div class="container">
+<div class="footer-content">
+<div class="footer-section">
+<h4>PawCare Pet Grooming</h4>
+<p>Professional grooming services and premium pet products. A project by BSIS Manila Business College.</p>
+<div class="social-links">
+<a href="#"><i class="fab fa-facebook"></i></a>
+<a href="#"><i class="fab fa-tiktok"></i></a>
+<a href="#"><i class="fab fa-google"></i></a>
+</div>
+</div>
+<div class="footer-section">
+<h4>QUICK LINKS</h4>
+<ul>
+<li><a onclick="showPage('about')">About Us</a></li>
+<li><a onclick="showPage('catalog')">Shop</a></li>
+<li><a onclick="showPage('services')">Services</a></li>
+<li><a onclick="showPage('contact')">Contact</a></li>
+</ul>
+</div>
+<div class="footer-section">
+<h4>CUSTOMER SERVICE</h4>
+<ul>
+<li><a href="#">FAQ</a></li>
+<li><a href="#">Shipping Info</a></li>
+<li><a href="#">Returns</a></li>
+<li><a href="#">Track Order</a></li>
+</ul>
+</div>
+<div class="footer-section">
+<h4>CONTACT US</h4>
+<p><i class="fas fa-map-marker-alt"></i> Manila Business College<br>Manila, Philippines</p>
+<p><i class="fas fa-phone"></i> +63 912 345 6789</p>
+<p><i class="fas fa-envelope"></i> support@pawcare-mbc.edu.ph</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 PawCare Pet Grooming<br>Developed by BSIS - Manila Business College</p>
+</div>
+</div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+let products = JSON.parse(localStorage.getItem('products')) || [];
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+let orders = JSON.parse(localStorage.getItem('orders')) || [];
+let sales = JSON.parse(localStorage.getItem('sales')) || [];
+let analytics = JSON.parse(localStorage.getItem('analytics')) || { pageViews: 0, uniqueVisitors: 0, conversionRate: 0 };
+let uploadedImageBase64 = '';
+if (products.length === 0) {
+    // Updated products for Pet Grooming context
+    products = [
+        { id: 1, name: 'Premium Dog Shampoo', category: 'food', price: 450.00, stock: 50, image: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=500&q=80', badge: 'BESTSELLER' },
+        { id: 2, name: 'Cat Grooming Brush', category: 'accessories', price: 250.00, stock: 100, image: 'https://images.unsplash.com/photo-1591946614720-90a587da4a36?auto=format&fit=crop&w=500&q=80', badge: '' },
+        { id: 3, name: 'Professional Nail Clipper', category: 'accessories', price: 350.00, stock: 30, image: 'https://images.unsplash.com/photo-1591946614720-90a587da4a36?auto=format&fit=crop&w=500&q=80', badge: '' },
+        { id: 4, name: 'Organic Dog Treats', category: 'food', price: 180.00, stock: 75, image: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=500&q=80', badge: '' },
+        { id: 5, name: 'Pet Dryer Pro', category: 'accessories', price: 2500.00, stock: 10, image: 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=500&q=80', badge: 'NEW' },
+        { id: 6, name: 'Cat Ear Cleaner', category: 'cats', price: 150.00, stock: 40, image: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=500&q=80', badge: '' },
+        { id: 7, name: 'Dog Leash (Leather)', category: 'dogs', price: 550.00, stock: 60, image: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=500&q=80', badge: '' },
+        { id: 8, name: 'Hypoallergenic Wipes', category: 'dogs', price: 120.00, stock: 80, image: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=500&q=80', badge: '' },
+        { id: 9, name: 'Grooming Scissors Set', category: 'accessories', price: 800.00, stock: 20, image: 'https://images.unsplash.com/photo-1591946614720-90a587da4a36?auto=format&fit=crop&w=500&q=80', badge: 'PRO' },
+        { id: 10, name: 'Salmon Oil Supplement', category: 'food', price: 600.00, stock: 45, image: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=500&q=80', badge: '' },
+        { id: 11, name: 'Interactive Chew Toy', category: 'toys', price: 200.00, stock: 70, image: 'https://images.unsplash.com/photo-1576201836106-db1758fd1c97?auto=format&fit=crop&w=500&q=80', badge: '' },
+        { id: 12, name: 'Pet Water Fountain', category: 'accessories', price: 1200.00, stock: 15, image: 'https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=500&q=80', badge: '' }
+    ];
+    saveData();
+}
+document.addEventListener('DOMContentLoaded', function() {
+    saveData();
+    loadFeaturedProducts();
+    loadCatalogProducts();
+    updateCartCount();
+    analytics.pageViews++;
+    saveAnalytics();
+    
+    document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        showNotification('Message sent successfully! We will get back to you soon.');
+        this.reset();
+    });
+    
+    document.getElementById('loginForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const usernameInput = document.getElementById('username').value;
+        const passwordInput = document.getElementById('password').value;
+        
+        // Updated credentials for BSIS MBC
+        if (usernameInput === 'bsisadmin' && passwordInput === 'mbc2026') {
+            localStorage.setItem('isLoggedIn', 'true');
+            showPage('admin-dashboard');
+            showNotification('Login successful!');
+        } else {
+            showNotification('Invalid credentials! Try: bsisadmin / mbc2026', true);
+        }
+    });
+    
+    document.getElementById('productForm')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        addProduct();
+    });
+});
+
+function saveData() {
+    localStorage.setItem('products', JSON.stringify(products));
+    localStorage.setItem('cart', JSON.stringify(cart));
+    localStorage.setItem('orders', JSON.stringify(orders));
+    localStorage.setItem('sales', JSON.stringify(sales));
+}
+function saveAnalytics() {
+    localStorage.setItem('analytics', JSON.stringify(analytics));
+}
+function showNotification(message, isError = false) {
+    const notification = document.getElementById('notification');
+    notification.textContent = message;
+    notification.className = 'notification active' + (isError ? ' error' : '');
+    setTimeout(() => { notification.classList.remove('active'); }, 3000);
+}
+function toggleMobileNav() {
+    const mobileNav = document.getElementById('mobileNav');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const isActive = mobileNav.classList.contains('active');
+    if (isActive) {
+        mobileNav.classList.remove('active');
+        mobileMenu.classList.remove('active');
+    } else {
+        mobileNav.classList.add('active');
+        mobileMenu.classList.add('active');
+    }
+}
+function handleMobileNavClick(pageName) {
+    toggleMobileNav();
+    setTimeout(() => {
+        showPage(pageName);
+    }, 150);
+}
+function goToCustomerSite() {
+    showPage('home');
+}
+function toggleAdminMobileNav() {
+    const nav = document.getElementById('adminMobileNav');
+    nav.classList.toggle('active');
+}
+function openSearch() {
+    document.getElementById('searchModal').classList.add('active');
+    document.getElementById('searchInput').focus();
+}
+function closeSearch() {
+    document.getElementById('searchModal').classList.remove('active');
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchResults').innerHTML = '';
+}
+function performSearch() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+    const resultsContainer = document.getElementById('searchResults');
+    if (searchTerm.length === 0) { resultsContainer.innerHTML = ''; return; }
+    
+    const filteredProducts = products.filter(product => 
+        product.name.toLowerCase().includes(searchTerm) || 
+        product.category.toLowerCase().includes(searchTerm)
+    );
+    
+    if (filteredProducts.length === 0) {
+        resultsContainer.innerHTML = '<div class="empty-state"><i class="fas fa-search"></i><p>No products found</p></div>';
+    } else {
+        resultsContainer.innerHTML = filteredProducts.map(product => `
+            <div class="search-result-item" onclick="showProductInCatalog(${product.id})">
+                <img src="${product.image}" alt="${product.name}">
+                <div><h4>${product.name}</h4><p>₱${product.price.toFixed(2)}</p></div>
+            </div>`).join('');
+    }
+}
+function showProductInCatalog(productId) {
+    closeSearch();
+    showPage('catalog');
+    setTimeout(() => {
+        const product = products.find(p => p.id === productId);
+        if (product) { addToCart(productId); }
+    }, 300);
+}
+function showPage(pageName) {
+    document.querySelectorAll('.page-section').forEach(section => { section.classList.remove('active'); });
+    document.getElementById(pageName).classList.add('active');
+    document.querySelectorAll('.nav-link').forEach(link => { link.classList.remove('active'); });
+    
+    const adminPages = ['admin-login', 'admin-dashboard'];
+    const navbar = document.getElementById('mainNav');
+    const footer = document.getElementById('mainFooter');
+    
+    if (adminPages.includes(pageName)) {
+        navbar.style.display = 'none';
+        footer.style.display = 'none';
+        if (pageName === 'admin-dashboard' && localStorage.getItem('isLoggedIn') !== 'true') {
+            showPage('admin-login');
+            showNotification('Please login first!', true);
+            return;
+        }
+        if (pageName === 'admin-dashboard') {
+            updateDashboardStats();
+            loadDashboardData();
+            document.getElementById('adminMobileNav').classList.remove('active');
+        }
+    } else if (pageName === 'landing') {
+        navbar.style.display = 'none';
+        footer.style.display = 'none';
+    } else {
+        navbar.style.display = 'block';
+        footer.style.display = 'block';
+        if (pageName === 'home') {
+            document.querySelector('.nav-link')?.classList.add('active');
+        }
+    }
+    
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('onclick')?.includes(pageName)) {
+            link.classList.add('active');
+        }
+    });
+    
+    document.getElementById('mobileNav').classList.remove('active');
+    document.querySelector('.mobile-menu')?.classList.remove('active');
+    window.scrollTo(0, 0);
+}
+function loadFeaturedProducts() {
+    const container = document.getElementById('featuredProducts');
+    const featured = products.slice(0, 4);
+    if (featured.length === 0) { container.innerHTML = '<div class="empty-state"><i class="fas fa-box-open"></i><p>No products available yet</p></div>'; return; }
+    container.innerHTML = featured.map(product => `
+        <div class="product-card">
+            ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+            <img src="${product.image}" alt="${product.name}">
+            <h4>${product.name}</h4>
+            <p class="product-price">₱${product.price.toFixed(2)}</p>
+            <button class="btn-add-cart" onclick="addToCart(${product.id})">ADD TO CART</button>
+        </div>`).join('');
+}
+function loadCatalogProducts(category = 'all') {
+    const container = document.getElementById('catalogProducts');
+    const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+    if (filtered.length === 0) { container.innerHTML = '<div class="empty-state"><i class="fas fa-box-open"></i><p>No products in this category</p></div>'; return; }
+    container.innerHTML = filtered.map(product => `
+        <div class="product-card">
+            ${product.badge ? `<div class="product-badge">${product.badge}</div>` : ''}
+            <img src="${product.image}" alt="${product.name}">
+            <h4>${product.name}</h4>
+            <p class="product-price">₱${product.price.toFixed(2)}</p>
+            <button class="btn-add-cart" onclick="addToCart(${product.id})">ADD TO CART</button>
+        </div>`).join('');
+}
+function filterProducts(category) {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    loadCatalogProducts(category);
+}
+function filterCatalog(category) {
+    showPage('catalog');
+    setTimeout(() => {
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        const filterBtn = Array.from(document.querySelectorAll('.filter-btn')).find(btn => btn.textContent.toLowerCase().includes(category));
+        if (filterBtn) filterBtn.classList.add('active');
+        loadCatalogProducts(category);
+    }, 100);
+}
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    const existingItem = cart.find(item => item.id === productId);
+    if (existingItem) {
+        if (existingItem.quantity < product.stock) { existingItem.quantity++; showNotification(`${product.name} quantity updated in cart!`); }
+        else { showNotification('Not enough stock available!', true); return; }
+    } else {
+        cart.push({ id: product.id, name: product.name, price: product.price, image: product.image, quantity: 1 });
+        showNotification(`${product.name} added to cart!`);
+    }
+    saveData();
+    updateCartCount();
+}
+function updateCartCount() {
+    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    document.getElementById('cartCount').textContent = count;
+}
+function showCart() {
+    const modal = document.getElementById('cartModal');
+    const container = document.getElementById('cartItems');
+    if (cart.length === 0) { container.innerHTML = '<div class="empty-state"><i class="fas fa-shopping-cart"></i><p>Your cart is empty</p></div>'; }
+    else {
+        container.innerHTML = cart.map(item => `
+            <div class="product-item">
+                <img src="${item.image}" alt="${item.name}">
+                <div class="product-info"><h4>${item.name}</h4><p>₱${item.price.toFixed(2)}</p></div>
+                <div class="product-quantity">
+                    <button onclick="updateQuantity(${item.id}, -1)">-</button>
+                    <span>${item.quantity}</span>
+                    <button onclick="updateQuantity(${item.id}, 1)">+</button>
+                </div>
+                <button onclick="removeFromCart(${item.id})" style="background: var(--danger); color: white; border: 1px solid var(--glass-border); padding: 0.4rem; border-radius: 5px; cursor: pointer;"><i class="fas fa-trash"></i></button>
+            </div>`).join('');
+    }
+    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    document.getElementById('cartTotal').textContent = `₱${total.toFixed(2)}`;
+    modal.classList.add('active');
+}
+function updateQuantity(productId, change) {
+    const item = cart.find(item => item.id === productId);
+    const product = products.find(p => p.id === productId);
+    if (item) {
+        const newQuantity = item.quantity + change;
+        if (newQuantity > 0 && newQuantity <= product.stock) { item.quantity = newQuantity; saveData(); showCart(); updateCartCount(); }
+        else if (newQuantity > product.stock) { showNotification('Not enough stock available!', true); }
+    }
+}
+function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    saveData();
+    showCart();
+    updateCartCount();
+    showNotification('Item removed from cart');
+}
+function checkout() {
+    if (cart.length === 0) { showNotification('Your cart is empty!', true); return; }
+    const customerName = document.getElementById('customerName').value.trim();
+    const customerPhone = document.getElementById('customerPhone').value.trim();
+    const customerEmail = document.getElementById('customerEmail').value.trim();
+    const customerAddress = document.getElementById('customerAddress').value.trim();
+    const paymentMethod = document.getElementById('paymentMethod').value;
+    
+    if (!customerName || !customerPhone || !customerEmail || !customerAddress) { showNotification('Please fill in all shipping details!', true); return; }
+    
+    const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const orderId = 'ORD-' + String(orders.length + 1).padStart(3, '0');
+    const today = new Date().toISOString().split('T')[0];
+    
+    cart.forEach(item => {
+        orders.push({ id: orderId, customer: customerName, address: customerAddress, phone: customerPhone, product: item.name, amount: item.price * item.quantity, status: 'pending', date: today });
+        const product = products.find(p => p.id === item.id);
+        if (product) { product.stock -= item.quantity; }
+    });
+    
+    sales.push({ id: 'SL-' + new Date().getFullYear() + '-' + String(sales.length + 1).padStart(3, '0'), customer: customerName, address: customerAddress, phone: customerPhone, email: customerEmail, items: cart.reduce((sum, item) => sum + item.quantity, 0), total: total, payment: paymentMethod, status: 'pending', date: today });
+    
+    analytics.conversionRate = ((sales.length / analytics.pageViews) * 100).toFixed(2);
+    saveAnalytics();
+    
+    cart = [];
+    saveData();
+    closeModal('cartModal');
+    updateCartCount();
+    document.getElementById('customerName').value = '';
+    document.getElementById('customerPhone').value = '';
+    document.getElementById('customerEmail').value = '';
+    document.getElementById('customerAddress').value = '';
+    showNotification('Order placed successfully! Awaiting payment confirmation. Order ID: ' + orderId);
+}
+function showDashboardSection(sectionName) {
+    document.querySelectorAll('.dashboard-section').forEach(section => { section.classList.remove('active'); });
+    document.getElementById(sectionName).classList.add('active');
+    
+    document.querySelectorAll('.sidebar-menu a').forEach(link => { link.classList.remove('active'); });
+    const sidebarLink = document.querySelector(`.sidebar-menu a[onclick="showDashboardSection('${sectionName}')"]`);
+    if (sidebarLink) sidebarLink.classList.add('active');
+    
+    document.querySelectorAll('.admin-mobile-nav-dropdown a').forEach(link => { link.classList.remove('active'); });
+    const mobileLink = document.getElementById(`mobile-${sectionName}`);
+    if (mobileLink) mobileLink.classList.add('active');
+    
+    const titles = { 
+        'dashboard': 'Dashboard Overview', 
+        'sales': 'Sales Management', 
+        'inventory': 'Inventory Management', 
+        'products': 'Products Management', 
+        'analytics': 'Analytics & Insights', 
+        'reports': 'Reports Center' 
+    };
+    document.getElementById('page-title').textContent = titles[sectionName];
+    document.getElementById('adminMobileNav').classList.remove('active');
+    loadDashboardData();
+}
+function updateDashboardStats() {
+    const totalSales = sales.reduce((sum, sale) => sum + sale.total, 0);
+    const totalOrders = orders.length;
+    const totalProducts = products.length;
+    
+    document.getElementById('totalSales').textContent = '₱' + totalSales.toFixed(2);
+    document.getElementById('totalOrders').textContent = totalOrders;
+    document.getElementById('totalProducts').textContent = totalProducts;
+    
+    const growth = sales.length > 0 ? '+100%' : '+0%';
+    document.getElementById('revenueGrowth').textContent = growth;
+}
+function loadDashboardData() {
+    const recentOrders = orders.slice(-5).reverse();
+    if (recentOrders.length === 0) { document.getElementById('recentOrders').innerHTML = '<tr><td colspan="6" class="empty-state">No orders yet</td></tr>'; }
+    else { 
+        document.getElementById('recentOrders').innerHTML = recentOrders.map(order => `<tr>
+            <td data-label="Order ID">${order.id}</td>
+            <td data-label="Customer">${order.customer}<br><small style="color:var(--light-brown)">${order.address || ''}</small></td>
+            <td data-label="Product/Service">${order.product}</td>
+            <td data-label="Amount">₱${order.amount.toFixed(2)}</td>
+            <td data-label="Status"><span class="status ${order.status}">${order.status}</span><span class="payment-note"><i class="fas fa-clock"></i> Payment pending</span></td>
+            <td data-label="Date">${order.date}</td>
+        </tr>`).join(''); 
+    }
+    
+    if (sales.length === 0) { document.getElementById('salesTable').innerHTML = '<tr><td colspan="7" class="empty-state">No sales yet</td></tr>'; }
+    else { 
+        document.getElementById('salesTable').innerHTML = sales.map(sale => `<tr>
+            <td data-label="Sale ID">${sale.id}</td>
+            <td data-label="Customer">${sale.customer}<br><small style="color:var(--light-brown)">${sale.phone || ''}</small></td>
+            <td data-label="Items">${sale.items} items</td>
+            <td data-label="Total">₱${sale.total.toFixed(2)}</td>
+            <td data-label="Payment">${sale.payment}</td>
+            <td data-label="Status"><span class="status ${sale.status}">${sale.status}</span><span class="payment-note"><i class="fas fa-clock"></i> Payment pending</span></td>
+            <td data-label="Actions"><button class="action-btn btn-confirm" onclick="confirmSale('${sale.id}')" title="Confirm Payment"><i class="fas fa-check"></i></button><button class="action-btn btn-delete" onclick="deleteSale('${sale.id}')"><i class="fas fa-trash"></i></button></td>
+        </tr>`).join(''); 
+    }
+    
+    if (products.length === 0) { document.getElementById('inventoryTable').innerHTML = '<tr><td colspan="6" class="empty-state">No products in inventory</td></tr>'; }
+    else { 
+        document.getElementById('inventoryTable').innerHTML = products.map(product => { 
+            let status = 'in-stock'; 
+            let statusText = 'In Stock'; 
+            if (product.stock === 0) { status = 'out-of-stock'; statusText = 'Out of Stock'; } 
+            else if (product.stock < 20) { status = 'low-stock'; statusText = 'Low Stock'; } 
+            return `<tr>
+                <td data-label="Product">${product.name}</td>
+                <td data-label="SKU">SKU-${String(product.id).padStart(3, '0')}</td>
+                <td data-label="Category">${product.category}</td>
+                <td data-label="Stock">${product.stock} units</td>
+                <td data-label="Status"><span class="status ${status}">${statusText}</span></td>
+                <td data-label="Updated">${new Date().toLocaleDateString()}</td>
+            </tr>`; 
+        }).join(''); 
+    }
+    
+    if (products.length === 0) { document.getElementById('productsTable').innerHTML = '<tr><td colspan="5" class="empty-state">No products yet. Add your first product!</td></tr>'; }
+    else { 
+        document.getElementById('productsTable').innerHTML = products.map(product => `<tr>
+            <td data-label="Product Name">${product.name}</td>
+            <td data-label="Category">${product.category}</td>
+            <td data-label="Price">₱${product.price.toFixed(2)}</td>
+            <td data-label="Stock">${product.stock}</td>
+            <td data-label="Actions"><button class="action-btn btn-edit" onclick="editProduct(${product.id})"><i class="fas fa-edit"></i></button><button class="action-btn btn-delete" onclick="deleteProduct(${product.id})"><i class="fas fa-trash"></i></button></td>
+        </tr>`).join(''); 
+    }
+    
+    document.getElementById('pageViews').textContent = analytics.pageViews.toLocaleString();
+    document.getElementById('uniqueVisitors').textContent = Math.floor(analytics.pageViews * 0.3).toLocaleString();
+    document.getElementById('conversionRate').textContent = analytics.conversionRate + '%';
+}
+function confirmSale(saleId) {
+    if (confirm('Confirm payment received for this sale?')) {
+        const sale = sales.find(s => s.id === saleId);
+        if (sale) {
+            sale.status = 'completed';
+            saveData();
+            loadDashboardData();
+            updateDashboardStats();
+            showNotification('Payment confirmed for sale ' + saleId);
+        }
+    }
+}
+function previewImage() {
+    const fileInput = document.getElementById('productImageFile');
+    const preview = document.getElementById('imagePreview');
+    const previewImg = document.getElementById('previewImg');
+    const file = fileInput.files[0];
+    if (file) {
+        if (file.size > 500 * 1024) { showNotification('Image too large! Please choose an image under 500KB', true); fileInput.value = ''; return; }
+        const reader = new FileReader();
+        reader.onload = function(e) { previewImg.src = e.target.result; preview.classList.add('show'); uploadedImageBase64 = e.target.result; };
+        reader.readAsDataURL(file);
+    }
+}
+function addProduct() {
+    const name = document.getElementById('productName').value;
+    const category = document.getElementById('productCategory').value;
+    const price = parseFloat(document.getElementById('productPrice').value);
+    const stock = parseInt(document.getElementById('productStock').value);
+    const imageFilename = document.getElementById('productImageFilename').value;
+    
+    let image = uploadedImageBase64 || (imageFilename ? imageFilename : 'product-default.jpg');
+    
+    const newProduct = { id: products.length + 1, name, category, price, stock, image, badge: 'NEW' };
+    products.push(newProduct);
+    saveData();
+    closeModal('productModal');
+    document.getElementById('productForm').reset();
+    document.getElementById('imagePreview').classList.remove('show');
+    uploadedImageBase64 = '';
+    loadDashboardData();
+    loadFeaturedProducts();
+    loadCatalogProducts();
+    showNotification('Product added successfully!');
+}
+function editProduct(productId) {
+    const product = products.find(p => p.id === productId);
+    if (product) {
+        const newStock = prompt(`Enter new stock for ${product.name}:`, product.stock);
+        if (newStock !== null && !isNaN(newStock)) { product.stock = parseInt(newStock); saveData(); loadDashboardData(); showNotification('Product updated successfully!'); }
+    }
+}
+function deleteProduct(productId) {
+    if (confirm('Are you sure you want to delete this product?')) {
+        products = products.filter(p => p.id !== productId);
+        saveData();
+        loadDashboardData();
+        loadFeaturedProducts();
+        loadCatalogProducts();
+        showNotification('Product deleted successfully!');
+    }
+}
+function deleteSale(saleId) {
+    if (confirm('Are you sure you want to delete this sale?')) {
+        sales = sales.filter(s => s.id !== saleId);
+        saveData();
+        loadDashboardData();
+        updateDashboardStats();
+        showNotification('Sale deleted successfully!');
+    }
+}
+function generateReport(reportType) {
+    const btnId = reportType === 'sales' ? 'btnSalesReport' : reportType === 'inventory' ? 'btnInventoryReport' : 'btnCustomerReport';
+    const btn = document.getElementById(btnId);
+    if (btn) {
+        btn.classList.add('generating');
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+    }
+    setTimeout(() => {
+        try {
+            if (reportType === 'sales') {
+                generateSalesReportPDF();
+            } else if (reportType === 'inventory') {
+                generateInventoryReportExcel();
+            } else if (reportType === 'customers') {
+                generateCustomerReportPDF();
+            }
+            showNotification(`${reportType.charAt(0).toUpperCase() + reportType.slice(1)} report generated successfully!`);
+        } catch (err) {
+            showNotification('Error generating report: ' + err.message, true);
+            console.error(err);
+        } finally {
+            if (btn) {
+                btn.classList.remove('generating');
+                btn.innerHTML = '<i class="fas fa-download"></i> Download';
+            }
+        }
+    }, 500);
+}
+function generateSalesReportPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF('p', 'mm', 'a4');
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    const timeStr = now.toLocaleTimeString('en-US');
+    
+    doc.setFontSize(20);
+    doc.setTextColor(160, 130, 109);
+    doc.text('PAWCARE PET GROOMING', 105, 20, { align: 'center' });
+    doc.setFontSize(14);
+    doc.setTextColor(100, 100, 100);
+    doc.text('Sales Report', 105, 28, { align: 'center' });
+    doc.setFontSize(9);
+    doc.setTextColor(150, 150, 150);
+    doc.text(`Generated: ${dateStr} at ${timeStr}`, 105, 34, { align: 'center' });
+    doc.setDrawColor(160, 130, 109);
+    doc.line(20, 38, 190, 38);
+    
+    doc.setFontSize(11);
+    doc.setTextColor(50, 50, 50);
+    doc.text(`Total Sales Records: ${sales.length}`, 20, 45);
+    doc.text(`Note: All orders are pending payment confirmation`, 20, 51);
+    
+    const totalRevenue = sales.reduce((sum, s) => sum + s.total, 0);
+    doc.text(`Total Revenue (Pending): Php ${totalRevenue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, 20, 57);
+    
+    const paymentSummary = {};
+    sales.forEach(s => {
+        if (!paymentSummary[s.payment]) paymentSummary[s.payment] = { count: 0, total: 0 };
+        paymentSummary[s.payment].count++;
+        paymentSummary[s.payment].total += s.total;
+    });
+    
+    let yPos = 64;
+    doc.setFontSize(10);
+    doc.setTextColor(100, 100, 100);
+    doc.text('Payment Method Summary:', 20, yPos);
+    yPos += 6;
+    doc.setFontSize(9);
+    Object.entries(paymentSummary).forEach(([method, data]) => {
+        doc.text(`• ${method}: ${data.count} transaction(s) - Php ${data.total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, 25, yPos);
+        yPos += 5;
+    });
+    
+    yPos += 3;
+    const tableData = sales.length > 0 ? sales.map(sale => [
+        sale.id,
+        sale.customer,
+        sale.email || '',
+        sale.items + ' items',
+        'Php ' + sale.total.toFixed(2),
+        sale.payment,
+        sale.status,
+        sale.date
+    ]) : [['N/A', 'No sales data available', '', '', '', '', '', '']];
+    
+    doc.autoTable({
+        startY: yPos,
+        head: [['Sale ID', 'Customer', 'Email', 'Items', 'Total', 'Payment', 'Status', 'Date']],
+        body: tableData,
+        theme: 'grid',
+        headStyles: {
+            fillColor: [160, 130, 109],
+            textColor: [255, 255, 255],
+            fontStyle: 'bold',
+            fontSize: 8
+        },
+        bodyStyles: {
+            fontSize: 7,
+            textColor: [50, 50, 50]
+        },
+        alternateRowStyles: {
+            fillColor: [245, 240, 238]
+        },
+        styles: {
+            cellPadding: 2,
+            overflow: 'linebreak'
+        },
+        margin: { left: 15, right: 15 }
+    });
+    
+    const finalY = doc.lastAutoTable.finalY + 10;
+    doc.setFontSize(8);
+    doc.setTextColor(150, 150, 150);
+    doc.text('This is a system-generated report from PawCare POS System.', 105, finalY, { align: 'center' });
+    doc.text('Developed by BSIS - Manila Business College', 105, finalY + 5, { align: 'center' });
+    doc.text('© 2026 PawCare Pet Grooming. All rights reserved.', 105, finalY + 10, { align: 'center' });
+    
+    doc.save(`Sales_Report_${now.toISOString().split('T')[0]}.pdf`);
+}
+function generateInventoryReportExcel() {
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    const wb = XLSX.utils.book_new();
+    
+    const summaryData = [
+        ['PAWCARE PET GROOMING - Inventory Report'],
+        [`Generated: ${dateStr}`],
+        [],
+        ['INVENTORY SUMMARY'],
+        ['Metric', 'Value'],
+        ['Total Products', products.length],
+        ['Total Stock Units', products.reduce((sum, p) => sum + p.stock, 0)],
+        ['In Stock Items', products.filter(p => p.stock >= 20).length],
+        ['Low Stock Items (<20)', products.filter(p => p.stock > 0 && p.stock < 20).length],
+        ['Out of Stock Items', products.filter(p => p.stock === 0).length],
+        ['Total Inventory Value', 'Php ' + products.reduce((sum, p) => sum + (p.price * p.stock), 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })]
+    ];
+    
+    const wsSummary = XLSX.utils.aoa_to_sheet(summaryData);
+    wsSummary['!cols'] = [{ wch: 25 }, { wch: 20 }];
+    XLSX.utils.book_append_sheet(wb, wsSummary, 'Summary');
+    
+    const inventoryData = [
+        ['PRODUCT', 'SKU', 'CATEGORY', 'PRICE (PHP)', 'STOCK', 'STATUS', 'INVENTORY VALUE']
+    ];
+    
+    products.forEach(product => {
+        let status = 'In Stock';
+        if (product.stock === 0) status = 'Out of Stock';
+        else if (product.stock < 20) status = 'Low Stock';
+        
+        inventoryData.push([
+            product.name,
+            'SKU-' + String(product.id).padStart(3, '0'),
+            product.category.charAt(0).toUpperCase() + product.category.slice(1),
+            product.price.toFixed(2),
+            product.stock,
+            status,
+            (product.price * product.stock).toFixed(2)
+        ]);
+    });
+    
+    inventoryData.push([]);
+    inventoryData.push(['', '', '', '', '', 'TOTAL VALUE:', 'Php ' + products.reduce((sum, p) => sum + (p.price * p.stock), 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })]);
+    
+    const wsInventory = XLSX.utils.aoa_to_sheet(inventoryData);
+    wsInventory['!cols'] = [{ wch: 30 }, { wch: 12 }, { wch: 18 }, { wch: 15 }, { wch: 10 }, { wch: 15 }, { wch: 18 }];
+    XLSX.utils.book_append_sheet(wb, wsInventory, 'Inventory Details');
+    
+    const categoryData = [['CATEGORY', 'PRODUCT COUNT', 'TOTAL STOCK', 'TOTAL VALUE']];
+    const categories = {};
+    products.forEach(p => {
+        if (!categories[p.category]) categories[p.category] = { count: 0, stock: 0, value: 0 };
+        categories[p.category].count++;
+        categories[p.category].stock += p.stock;
+        categories[p.category].value += p.price * p.stock;
+    });
+    
+    Object.entries(categories).forEach(([cat, data]) => {
+        categoryData.push([
+            cat.charAt(0).toUpperCase() + cat.slice(1),
+            data.count,
+            data.stock,
+            data.value.toFixed(2)
+        ]);
+    });
+    
+    const wsCategory = XLSX.utils.aoa_to_sheet(categoryData);
+    wsCategory['!cols'] = [{ wch: 18 }, { wch: 15 }, { wch: 15 }, { wch: 18 }];
+    XLSX.utils.book_append_sheet(wb, wsCategory, 'By Category');
+    
+    XLSX.writeFile(wb, `Inventory_Report_${now.toISOString().split('T')[0]}.xlsx`);
+}
+function generateCustomerReportPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF('p', 'mm', 'a4');
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    const timeStr = now.toLocaleTimeString('en-US');
+    
+    doc.setFontSize(20);
+    doc.setTextColor(160, 130, 109);
+    doc.text('PAWCARE PET GROOMING', 105, 20, { align: 'center' });
+    doc.setFontSize(14);
+    doc.setTextColor(100, 100, 100);
+    doc.text('Customer Report', 105, 28, { align: 'center' });
+    doc.setFontSize(9);
+    doc.setTextColor(150, 150, 150);
+    doc.text(`Generated: ${dateStr} at ${timeStr}`, 105, 34, { align: 'center' });
+    doc.setDrawColor(160, 130, 109);
+    doc.line(20, 38, 190, 38);
+    
+    doc.setFontSize(11);
+    doc.setTextColor(50, 50, 50);
+    doc.text(`Total Orders: ${orders.length}`, 20, 45);
+    doc.text(`Note: All orders pending payment confirmation`, 20, 51);
+    
+    const uniqueCustomers = [...new Set(orders.map(o => o.customer))];
+    doc.text(`Total Unique Customers: ${uniqueCustomers.length}`, 20, 57);
+    
+    const totalRevenue = sales.reduce((sum, s) => sum + s.total, 0);
+    const avgOrderValue = orders.length > 0 ? totalRevenue / orders.length : 0;
+    doc.text(`Average Order Value (Pending): Php ${avgOrderValue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, 20, 63);
+    
+    const paymentSummary = {};
+    orders.forEach(o => {
+        if (!paymentSummary[o.status]) paymentSummary[o.status] = 0;
+        paymentSummary[o.status]++;
+    });
+    
+    let yPos = 69;
+    doc.setFontSize(10);
+    doc.setTextColor(100, 100, 100);
+    doc.text('Order Status Summary:', 20, yPos);
+    yPos += 6;
+    doc.setFontSize(9);
+    Object.entries(paymentSummary).forEach(([status, count]) => {
+        doc.text(`• ${status.charAt(0).toUpperCase() + status.slice(1)}: ${count} order(s)`, 25, yPos);
+        yPos += 5;
+    });
+    
+    yPos += 3;
+    const customerStats = {};
+    orders.forEach(order => {
+        const custKey = order.customer;
+        if (!customerStats[custKey]) {
+            customerStats[custKey] = { name: order.customer, orders: 0, totalSpent: 0, phone: order.phone || '', address: order.address || '' };
+        }
+        customerStats[custKey].orders++;
+        customerStats[custKey].totalSpent += order.amount;
+    });
+    
+    const customerTableData = Object.values(customerStats).map(c => [
+        c.name,
+        c.phone || 'N/A',
+        c.orders,
+        'Php ' + c.totalSpent.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+        c.address || 'N/A'
+    ]);
+    
+    if (customerTableData.length === 0) {
+        customerTableData.push(['No customer data available', '', '', '', '']);
+    }
+    
+    doc.autoTable({
+        startY: yPos,
+        head: [['Customer Name', 'Phone', 'Total Orders', 'Total Spent', 'Address']],
+        body: customerTableData,
+        theme: 'grid',
+        headStyles: {
+            fillColor: [160, 130, 109],
+            textColor: [255, 255, 255],
+            fontStyle: 'bold',
+            fontSize: 8
+        },
+        bodyStyles: {
+            fontSize: 7,
+            textColor: [50, 50, 50]
+        },
+        alternateRowStyles: {
+            fillColor: [245, 240, 238]
+        },
+        styles: {
+            cellPadding: 2,
+            overflow: 'linebreak'
+        },
+        margin: { left: 15, right: 15 }
+    });
+    
+    const finalY = doc.lastAutoTable.finalY + 10;
+    doc.setFontSize(8);
+    doc.setTextColor(150, 150, 150);
+    doc.text('This is a system-generated report from PawCare POS System.', 105, finalY, { align: 'center' });
+    doc.text('Developed by BSIS - Manila Business College', 105, finalY + 5, { align: 'center' });
+    doc.text('© 2026 PawCare Pet Grooming. All rights reserved.', 105, finalY + 10, { align: 'center' });
+    
+    doc.save(`Customer_Report_${now.toISOString().split('T')[0]}.pdf`);
+}
+function showModal(modalId) {
+    document.getElementById(modalId).classList.add('active');
+    uploadedImageBase64 = '';
+    document.getElementById('imagePreview').classList.remove('show');
+    document.getElementById('productForm').reset();
+}
+function closeModal(modalId) { document.getElementById(modalId).classList.remove('active'); }
+function logout() {
+    localStorage.removeItem('isLoggedIn');
+    showPage('landing');
+    showNotification('Logged out successfully!');
+}
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal')) { event.target.classList.remove('active'); }
+    if (event.target.classList.contains('search-modal')) { closeSearch(); }
+}
+function toggleFAQ() {
+    const faqModal = document.getElementById('faqModal');
+    faqModal.classList.toggle('active');
+}
+function toggleFAQItem(button) {
+    const answer = button.nextElementSibling;
+    const isActive = answer.classList.contains('active');
+    document.querySelectorAll('.faq-answer').forEach(item => { item.classList.remove('active'); });
+    document.querySelectorAll('.faq-question').forEach(item => { item.classList.remove('active'); });
+    if (!isActive) { answer.classList.add('active'); button.classList.add('active'); }
+}
+</script>
+</body>
+</html>
